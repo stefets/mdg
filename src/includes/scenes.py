@@ -102,13 +102,13 @@ _scenes = {
             Scene("Select a Subscene", init_patch=PLAYLIST_MANAGER, patch=Discard()),
             Scene(
                 "BassCover",
-                init_patch=Call(GT1KPreset("U47-1")),
+                init_patch=Call(GT1KPreset("U08-2")),
                 patch=Discard(),
             ),
-            Scene("InBigCountry", init_patch=i_big_country, patch=p_big_country),
-            Scene("HighlandScenery", init_patch=Discard(), patch=p_highland_scenery),
+            Scene("In Big Country", init_patch=Call(GT1KPreset("U08-5")), patch=Discard()),
+            Scene("Highland Scenery", init_patch=Discard(), patch=p_highland_scenery),
             Scene("Inwards", init_patch=Call(GT1KPreset("U08-5")), patch=Port(mpk249_midi)),
-            Scene("AnglePark", init_patch=Discard(), patch=p_pk5ctrl_generic >> p_base),
+            Scene("Angle Park", init_patch=Discard(), patch=p_pk5ctrl_generic >> p_base),
             Scene("Wonderland", init_patch=Call(GT1KPreset("U09-5")), patch=Discard()),
             Scene(
                 "Harvest Home", init_patch=Call(GT1KPreset("U09-4")), patch=Discard()
@@ -118,10 +118,12 @@ _scenes = {
                 init_patch=restless_natives_init,
                 patch=restless_natives,
             ),
-            Scene("Fields of fire (bass)", init_patch=Call(GT1KPreset("U47-5")), patch=Discard()),
-            Scene("Fields of fire (guit)", init_patch=Call(GT1KPreset("U09-2")), patch=Discard()),
-            Scene("PeaceInOurTime (bass)", init_patch=Call(GT1KPreset("U47-5")), patch=p_peace_in_our_time),
-            Scene("PeaceInOurTime (guit)", init_patch=Call(GT1KPreset("U09-1")), patch=Discard()),
+            Scene("Fields of fire (Bass)", init_patch=Call(GT1KPreset("U47-5")), patch=Discard()),
+            Scene("Fields of fire (Guit)", init_patch=Call(GT1KPreset("U09-2")), patch=Discard()),
+            Scene("PeaceInOurTime (Bass)", init_patch=Call(GT1KPreset("U47-5")), patch=p_peace_in_our_time),
+            Scene("PeaceInOurTime (Guit)", init_patch=Call(GT1KPreset("U09-1")), patch=Discard()),
+            Scene("Thousand Stars (Guit)", init_patch=Call(GT1KPreset("U08-3")), patch=Discard()),
+            Scene("Thousand Stars (Bass)", init_patch=Call(GT1KPreset("U08-2")), patch=Discard()),
         ],
     ),
     70: SceneGroup(
@@ -326,4 +328,5 @@ _scenes = {
         Scene("42C", init_patch=Call(ToneX("42C")), patch=Discard()),
         Scene("49C", init_patch=Call(ToneX("49C")), patch=Discard()),
     ]),
+    200: Scene("Videos", init_patch=PLAYLIST_MANAGER, patch=Discard()),
 }

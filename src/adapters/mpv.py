@@ -1,3 +1,4 @@
+from typing import ClassVar
 import mididings.constants as _constants
 from mididings.engine import (
     current_scene,
@@ -12,7 +13,12 @@ from plugins.transport import Direction
 from plugins.mpv import MpvClient
 
 
+#
+# This class is an adapter for the mpv player, 
+# allowing control of playback and navigation through a playlist using MIDI events.
+#
 class MpvAdapter:
+    default_volume: ClassVar[int] = 50
     def __init__(self, address: str, playlist, terminal):
         if address is None:
             raise ValueError("IPC socket path must be provided")
@@ -24,16 +30,11 @@ class MpvAdapter:
         self.jump_offset = 10
         self.autonext = False
         self.current_entry = 0
-        self.volume = 0
+        self.volume = self.default_volume
         self.paused = False
         self.muted = False
         self.loop = False
         
-        # Offset for the note mapping, 
-        # as the first 12 notes are reserved for scene navigation
-        self.note_offset = 12  
-
-
         # Accepted range | Range array over the note_mapping array
         # Upper bound is exclusive
         self.note_range_mapping = RangeKeyDict(
@@ -72,7 +73,7 @@ class MpvAdapter:
         
         # The MPV client instance
         self.mpv = MpvClient(address, self.mpv_event_callback)
-        self.mpv.volume(75.0)
+        self.mpv.volume(self.default_volume)
         
 
     # call from mididings
@@ -180,7 +181,7 @@ class MpvAdapter:
         self.current_entry = 0
 
     def on_play(self, ev):
-        index = ev.data1 - self.note_offset
+        index = ev.data1 #- self.note_offset
         self.load_current_entry(index)
 
     def load_current_entry(self, key):
@@ -227,11 +228,11 @@ class MpvAdapter:
          self.mpv.seek(self.jump_offset) if direction == Direction.Forward else self.mpv.seek(-self.jump_offset)
 
     def next_entry(self, ev):
-        ev.data1 = self.current_entry + 1 + self.note_offset
+        ev.data1 = self.current_entry + 1
         self.on_play(ev)
 
     def prev_entry(self, ev):
-        ev.data1 = self.current_entry - 1 + self.note_offset
+        ev.data1 = self.current_entry - 1
         self.on_play(ev)
 
     def set_volume(self, ev):
